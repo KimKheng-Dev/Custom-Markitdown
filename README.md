@@ -1,85 +1,111 @@
 # MarkItDown
 
-Convert documents into Markdown files on your computer with Microsoft's
-[MarkItDown](https://github.com/microsoft/markitdown).
+A simple Python utility that converts documents into Markdown files using
+Microsoft's [MarkItDown](https://github.com/microsoft/markitdown).
 
-## What it does
+## Features
 
-1. Reads supported documents from \`input/\`.
-2. Writes converted Markdown files to \`output/\`.
-3. Moves each successfully converted original to \`history/\`.
+- Converts supported documents from `input/` into Markdown files in `output/`.
+- Moves successfully converted original files to `history/`.
+- Preserves existing files by adding a number when a destination filename already exists.
+- Leaves failed or skipped files in `input/` and reports the issue.
+- Skips files larger than the configured size limit (100 MB by default).
+- Creates the working folders automatically when needed.
+- Includes an option to clean generated files from `output/`.
 
-Existing files are preserved. If a filename is already in use, the converter
-adds a number to the new filename. If conversion fails, the original stays in
-\`input/\` and the failure is reported.
+## Requirements
 
-## Setup
+- Python 3.10 or newer
+- Dependencies listed in `requirements.txt`
 
-You need Python 3.10 or newer.
+## Installation
 
 ### Windows (PowerShell)
 
-\`\`\`powershell
+Run these commands from the project folder:
+
+```powershell
 py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-\`\`\`
+```
+
+If PowerShell prevents activation, you can run the environment's Python directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 ### macOS or Linux
 
-\`\`\`sh
+Run these commands from the project folder:
+
+```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-\`\`\`
+```
 
-## Convert documents
+## Usage
 
-1. Place documents in \`input/\`.
-2. From the project folder, run:
+1. Place the documents you want to convert in the `input/` folder.
+2. Open a terminal in the project folder.
+3. Run:
 
-   \`\`\`sh
+   ```sh
    python main.py
-   \`\`\`
+   ```
 
-3. Find the Markdown files in \`output/\`. Successfully converted originals are
-   moved to \`history/\`.
+4. Find the converted Markdown files in `output/`.
 
-Supported formats: PDF, DOCX, PPTX, XLSX, XLS, CSV, HTML, and HTM.
+After a successful conversion, the original file is moved to `history/`.
+If conversion fails or the file is skipped, it remains in `input/`.
 
-Files larger than **100 MB** are skipped and reported. To change the limit, edit
-\`MAX_FILE_SIZE_MB\` near the top of \`main.py\`. Skipped and failed files remain
-in \`input/\`.
+## Supported file formats
 
-The working folders are created automatically if needed. Run the command from
-the project folder.
+- PDF
+- DOCX
+- PPTX
+- XLSX
+- XLS
+- CSV
+- HTML
+- HTM
 
-## Clear converted files
+## File size limit
 
-To delete generated files directly inside \`output/\`, run:
+Files larger than **100 MB** are skipped and reported. To change this limit,
+edit `MAX_FILE_SIZE_MB` near the top of `main.py`.
 
-\`\`\`sh
+Skipped and failed files remain in `input/`, so you can address the issue and
+try again.
+
+## Clean the output folder
+
+To delete generated files directly inside `output/`, run:
+
+```sh
 python main.py --clean-output
-\`\`\`
+```
 
-Confirm at the prompt to proceed. This cleanup does not delete files in
-\`input/\` or \`history/\`.
+Confirm at the prompt to continue. This command does not delete files in
+`input/` or `history/`.
 
-## Keep your documents private
+## Privacy and Git
 
-Documents and converted text may contain private or copyrighted information.
-The \`.gitignore\` excludes files inside \`input/\`, \`output/\`, \`history/\`, and
-\`past_output/\`, as well as local environments and common secret files.
+Documents may contain private, confidential, or copyrighted information.
+The project's `.gitignore` excludes files inside `input/`, `output/`, `history/`,
+and `past_output/`, along with local environments and common secret files.
 
-Before pushing changes, review what Git will include:
+Before committing or pushing, review the files Git will include:
 
-\`\`\`sh
+```sh
 git status
 git diff --cached --stat
-\`\`\`
+```
 
-Ignore rules do not remove files that Git already tracks or erase data from
-earlier commits. If sensitive data was committed, remove it from the repository
-history and rotate any exposed credentials.
+**Important:** `.gitignore` does not remove files that Git already tracks or
+erase them from earlier commits. If sensitive information was committed, remove
+it from the repository history and rotate any exposed credentials.
