@@ -1,0 +1,35 @@
+# Local documents and converted content (may contain private or copyrighted data)
+/input/*
+!/input/.gitkeep
+/output/*
+!/output/.gitkeep
+/history/*
+!/history/.gitkeep
+/past_output/*
+!/past_output/.gitkeep
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.ipynb_checkpoints/
