@@ -1,24 +1,32 @@
 # MarkItDown
 
-A small local batch converter that turns supported documents into Markdown using Microsoft's [MarkItDown](https://github.com/microsoft/markitdown) Python package.
+Convert documents into Markdown files on your computer with Microsoft's
+[MarkItDown](https://github.com/microsoft/markitdown).
 
-## Requirements
+## What it does
 
-- Python 3.10 or newer
-- The \`markitdown\` package
+1. Reads supported documents from \`input/\`.
+2. Writes converted Markdown files to \`output/\`.
+3. Moves each successfully converted original to \`history/\`.
+
+Existing files are preserved. If a filename is already in use, the converter
+adds a number to the new filename. If conversion fails, the original stays in
+\`input/\` and the failure is reported.
 
 ## Setup
 
-From the project directory, create and activate a virtual environment:
+You need Python 3.10 or newer.
+
+### Windows (PowerShell)
 
 \`\`\`powershell
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 \`\`\`
 
-On macOS or Linux:
+### macOS or Linux
 
 \`\`\`sh
 python3 -m venv .venv
@@ -27,30 +35,51 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 \`\`\`
 
-## Use
+## Convert documents
 
-1. Put documents in \`input/\`.
-2. Run \`python main.py\` from the project directory.
-3. Find converted Markdown in \`output/\`.
+1. Place documents in \`input/\`.
+2. From the project folder, run:
 
-Supported input extensions are PDF, DOCX, PPTX, XLSX, XLS, CSV, HTML, and HTM. After a successful conversion, the original document is moved from \`input/\` into \`history/\`. Existing output files are preserved; a numbered filename is used when needed. Failed conversions leave the original in \`input/\`.
+   \`\`\`sh
+   python main.py
+   \`\`\`
 
-Files larger than 100 MB are skipped and reported. To change the limit, edit \`MAX_FILE_SIZE_MB\` near the top of \`main.py\`.
+3. Find the Markdown files in \`output/\`. Successfully converted originals are
+   moved to \`history/\`.
 
-The program creates the working folders automatically if they are missing. Run it from the project directory so those folders resolve in the expected location.
+Supported formats: PDF, DOCX, PPTX, XLSX, XLS, CSV, HTML, and HTM.
 
-To remove generated files in \`output/\`, run \`python main.py --clean-output\` and confirm at the prompt. This only deletes files directly inside \`output/\`; it does not remove originals in \`history/\` or pending files in \`input/\`.
+Files larger than **100 MB** are skipped and reported. To change the limit, edit
+\`MAX_FILE_SIZE_MB\` near the top of \`main.py\`. Skipped and failed files remain
+in \`input/\`.
 
-## Privacy and Git
+The working folders are created automatically if needed. Run the command from
+the project folder.
 
-Input documents, converted output, and archived originals can contain personal, confidential, or copyrighted material. The repository's \`.gitignore\` excludes files inside \`input/\`, \`output/\`, \`history/\`, and \`past_output/\`, along with local environments and common secret files. Empty folder markers may be committed to retain the folders.
+## Clear converted files
 
-Before pushing, review the staged files with \`git status\` and \`git diff --cached --stat\`. Git ignore rules do not remove files already tracked or erase data from earlier commits. If sensitive data was committed, remove it from Git history and rotate any exposed credentials.
+To delete generated files directly inside \`output/\`, run:
 
-## Project files
+\`\`\`sh
+python main.py --clean-output
+\`\`\`
 
-- \`main.py\`: batch conversion script
-- \`input/\`: documents waiting for conversion
-- \`output/\`: generated Markdown
-- \`history/\`: source documents moved after successful conversion
-- \`past_output/\`: older local conversion results
+Confirm at the prompt to proceed. This cleanup does not delete files in
+\`input/\` or \`history/\`.
+
+## Keep your documents private
+
+Documents and converted text may contain private or copyrighted information.
+The \`.gitignore\` excludes files inside \`input/\`, \`output/\`, \`history/\`, and
+\`past_output/\`, as well as local environments and common secret files.
+
+Before pushing changes, review what Git will include:
+
+\`\`\`sh
+git status
+git diff --cached --stat
+\`\`\`
+
+Ignore rules do not remove files that Git already tracks or erase data from
+earlier commits. If sensitive data was committed, remove it from the repository
+history and rotate any exposed credentials.
